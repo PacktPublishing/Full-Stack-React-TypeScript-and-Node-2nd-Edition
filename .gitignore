@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+src/generated/
+.env
+.env.local
+.env.test
+*.log
+.DS_Store

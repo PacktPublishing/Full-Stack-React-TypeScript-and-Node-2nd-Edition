@@ -2,7 +2,7 @@ interface User {
   name: string;
   age: number;
 
-  canDrive();
+  canDrive(): void;
 }
 
 class Person implements User {

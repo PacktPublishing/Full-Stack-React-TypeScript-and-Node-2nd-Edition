@@ -1,6 +1,0 @@
-node_modules
-dbdata
-dist
-.env
-.env.dev
-.env.example

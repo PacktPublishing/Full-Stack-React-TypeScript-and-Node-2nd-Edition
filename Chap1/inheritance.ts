@@ -1,7 +1,7 @@
 class Item {
-  id: string;
-  description: string;
-  price: number;
+  id!: string;
+  description!: string;
+  price!: number;
 
   getId(): string {
     return this.id;
@@ -9,7 +9,7 @@ class Item {
 }
 
 class Bicycle extends Item {
-  wheelCount: number;
+  wheelCount!: number;
 
   getWheelCount(): number {
     return this.wheelCount;

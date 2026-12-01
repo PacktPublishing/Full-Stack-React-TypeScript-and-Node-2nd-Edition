@@ -1,5 +1,5 @@
 import { useAppDispatch, useAppSelector } from "../StoreHooks";
-import { Profile, setProfileSlice } from "./ProfileSlice";
+import { type Profile, setProfileSlice } from "./ProfileSlice";
 
 export function useProfile(): [
   profile: Profile,

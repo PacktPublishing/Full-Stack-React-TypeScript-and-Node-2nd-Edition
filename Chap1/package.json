@@ -1,14 +1,9 @@
 {
-  "name": "chap1",
+  "name": "chapter_01",
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "author": "",
+  "description": "Chapter 1 - Understanding TypeScript",
   "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "typescript": "^5.5.3"
+  "devDependencies": {
+    "typescript": "^6.0.3"
   }
 }

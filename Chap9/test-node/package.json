@@ -1,18 +1,16 @@
 {
   "name": "test-node",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "app.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
-  "author": "",
   "license": "ISC",
-  "description": "",
-  "devDependencies": {
-    "supertest": "^7.0.0"
-  },
   "dependencies": {
-    "express": "^4.21.1"
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "supertest": "^7.2.2"
   }
 }

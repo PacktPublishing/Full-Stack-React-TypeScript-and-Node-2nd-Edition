@@ -1,0 +1,53 @@
+{
+  "name": "chap13-api",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "db:migrate": "npx prisma migrate dev",
+    "db:generate": "npx prisma generate",
+    "db:studio": "npx prisma studio",
+    "db:seed": "tsx prisma/seed.ts",
+    "test": "vitest run src/__tests__/unit",
+    "test:watch": "vitest src/__tests__/unit",
+    "test:integration": "dotenv -e .env.test -- vitest run src/__tests__/integration",
+    "typecheck": "tsc --noEmit"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.8.0",
+    "@prisma/client": "7.8.0",
+    "argon2": "0.44.0",
+    "cookie-parser": "1.4.7",
+    "cors": "2.8.5",
+    "dotenv": "17.4.2",
+    "express": "5.2.1",
+    "express-rate-limit": "8.2.0",
+    "helmet": "8.1.0",
+    "jose": "6.1.0",
+    "pg": "8.20.0",
+    "pino": "9.5.0",
+    "pino-http": "10.5.0",
+    "prisma": "7.8.0",
+    "zod": "4.1.5"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "1.4.9",
+    "@types/cors": "2.8.17",
+    "@types/express": "5.0.6",
+    "@types/node": "25.6.0",
+    "@types/pg": "8.20.0",
+    "@types/supertest": "7.2.0",
+    "dotenv-cli": "8.0.0",
+    "pino-pretty": "13.0.0",
+    "supertest": "7.2.2",
+    "tsx": "4.21.0",
+    "typescript": "6.0.3",
+    "vitest": "4.1.5",
+    "vitest-mock-extended": "4.0.0"
+  }
+}

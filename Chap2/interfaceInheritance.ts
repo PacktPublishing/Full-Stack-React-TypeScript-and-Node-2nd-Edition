@@ -26,11 +26,11 @@ namespace InterfaceNamespace {
     updateWheelCount(newWheelCount: number) {
       this.wheelCount = newWheelCount;
 
-      console.log(`Automobile has ${this.wheelCount}`);
+      console.log(`Motorcycle has ${this.wheelCount}`);
     }
 
     showNumberOfWheels() {
-      console.log(`moved Automobile ${this.wheelCount} miles`);
+      console.log(`Motorcycle has ${this.wheelCount} wheels`);
     }
 
     getFullName() {
