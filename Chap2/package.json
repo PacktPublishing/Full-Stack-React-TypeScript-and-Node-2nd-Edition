@@ -1,15 +1,12 @@
 {
-  "name": "chap2",
+  "name": "chapter_02",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "Chapter 2 - Exploring TypeScript",
+  "license": "ISC",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "build": "tsc"
   },
-  "author": "",
-  "license": "ISC",
-  "description": "",
-  "dependencies": {
-    "typescript": "^5.5.3"
+  "devDependencies": {
+    "typescript": "^6.0.3"
   }
 }

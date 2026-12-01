@@ -5,7 +5,6 @@ const filterItems = [
 ]
 
 const results = filterItems.filter((item, index) => {
-    console.log(index);
     return item.name === "jon"
 });
 console.log(results);

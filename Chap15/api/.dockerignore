@@ -1,0 +1,13 @@
+node_modules
+dist
+src/generated
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+Dockerfile
+.dockerignore
+*.log
+npm-debug.log*
+.DS_Store

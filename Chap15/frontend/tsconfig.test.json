@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.app.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.test.tsbuildinfo",
+    "noEmit": true,
+    // vitest/globals supplies describe/it/expect; jest-dom adds the matcher
+    // types so expect(...).toBeInTheDocument() type-checks in tests.
+    "types": ["vite/client", "vitest/globals", "@testing-library/jest-dom"]
+  },
+  // Include the whole src tree so test files can import app source, plus the
+  // test files themselves (which the app project excludes).
+  "include": ["src"],
+  "exclude": []
+}

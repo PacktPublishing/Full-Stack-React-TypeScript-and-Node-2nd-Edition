@@ -39,9 +39,9 @@ namespace AbstractNamespace {
 
   const motorCycle = new Motorcycle();
 
-  motorCycle.showNumberOfWheels();
+  motorCycle.updateWheelCount(1);
 
   const autoMobile = new Automobile();
 
-  autoMobile.showNumberOfWheels();
+  autoMobile.updateWheelCount(3);
 }

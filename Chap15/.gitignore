@@ -1,0 +1,7 @@
+# Root environment file for docker-compose (keep .env.example tracked).
+.env
+.env.*
+!.env.example
+
+.DS_Store
+*.log

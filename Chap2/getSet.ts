@@ -23,5 +23,5 @@ class Speaker {
 }
 
 const speaker = new Speaker("john");
-// speaker.message = "hello";
+speaker.Message = "hello";
 console.log(speaker.Message);

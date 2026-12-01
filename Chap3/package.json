@@ -1,12 +1,6 @@
 {
-  "name": "chap3",
+  "name": "chapter_03",
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build": "tsc"
-  },
-  "author": "",
-  "license": "ISC",
-  "description": ""
+  "description": "Chapter 3 - Building Better Apps with ES6+ Features",
+  "license": "ISC"
 }

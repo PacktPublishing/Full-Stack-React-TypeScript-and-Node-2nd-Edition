@@ -1,0 +1,94 @@
+# Full-stack development/production stack.
+#
+# Services:
+#   postgres   - PostgreSQL 17 with a persisted volume and a healthcheck.
+#   migration  - one-shot job that runs `prisma migrate deploy` then exits.
+#   api        - the Express backend.
+#   frontend   - the React app served by nginx.
+#
+# The api image's package.json start script uses `node --env-file=.env`, but
+# the image ships no .env file. We therefore override the api/migration
+# commands here so they do NOT depend on a .env file, and inject configuration
+# through the compose `environment` block instead. DATABASE_URL points at the
+# `postgres` service name on the compose network rather than localhost.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    # NOTE: deliberately no host port mapping. The host's 5432 belongs to a
+    # separate dev container; this database is reachable only on the compose
+    # network as `postgres:5432`.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migration:
+    build:
+      context: ./api
+    image: ch15-api:latest
+    command: ["npx", "prisma", "migrate", "deploy"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    build:
+      context: ./api
+    image: ch15-api:latest
+    restart: unless-stopped
+    # Override the package.json start command so a missing .env file is not
+    # required (the image ships no .env). We keep the --import flag so the
+    # OpenTelemetry instrumentation still loads before the app. Configuration
+    # is injected via `environment` below.
+    command: ["node", "--import", "./dist/instrumentation.js", "dist/index.js"]
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      ACCESS_TOKEN_SECRET: ${ACCESS_TOKEN_SECRET}
+      REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET}
+      OTEL_SERVICE_NAME: api
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-lgtm:4318
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migration:
+        condition: service_completed_successfully
+      otel-lgtm:
+        condition: service_started
+
+  # All-in-one observability backend (Grafana + Tempo/Loki/Prometheus) that
+  # accepts OTLP. We use it here to receive and visualize traces.
+  otel-lgtm:
+    image: grafana/otel-lgtm
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+      - "4318:4318"
+
+  frontend:
+    build:
+      context: ./frontend
+    image: ch15-frontend:latest
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:
